@@ -21,9 +21,9 @@ I sent ICMP packet to check the connection to target machine. I verified the con
 <img src="./media/image4.png" style="width:5.3338in;height:1.96684in" />
 
 3 ports. To answer this question, I used nmap for scanning ports
-
+```
 nmap -sV 10.129.210.237
-
+```
 <img src="./media/image5.png" style="width:6.3in;height:1.82917in" />
 
 I saw HTTP port(80) is open. It means web application. I opened it in web browser.
