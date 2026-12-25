@@ -113,7 +113,7 @@ python3 -c 'import os; os.setuid(0); os.execl("/bin/sh", "sh")'
 
 <img src="./media/image23.png" style="width:2.91692in;height:1.81682in" />
 
-**Remediation**
+## Remediation ##
 
 **1.IDOR:** The server should check that the scan belongs to the logged-in user before showing it.
 
@@ -123,7 +123,7 @@ python3 -c 'import os; os.setuid(0); os.execl("/bin/sh", "sh")'
 
 **4.Python capability:** Remove the cap_setuid capability from Python, because any user can use it to become root.
 
-**Conclusion**
+## Conclusion ##
 
 First, I enumerated the services. I looked at the website, changed the ID in the URL from 1 to 0, and examined the pcap file. FTP does not encrypt traffic, so I found the credentials and used them to log in over SSH. There I read the user flag.
 
