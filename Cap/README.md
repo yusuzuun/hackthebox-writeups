@@ -1,6 +1,6 @@
-<u>Hackthebox Cap Writeup</u>
+# Hack The Box: Cap Writeup
 
-**<u>About the Machine</u>**
+## About the Machine
 
 <img src="./media/image1.png" style="width:6.3in;height:1.33125in" />
 
@@ -16,7 +16,7 @@ I sent ICMP packet to check the connection to target machine. I verified the con
 
 <img src="./media/image3.png" style="width:6.3in;height:1.87569in" />
 
-**Task \#1**
+## Task 1
 
 <img src="./media/image4.png" style="width:5.3338in;height:1.96684in" />
 
@@ -28,7 +28,7 @@ nmap -sV 10.129.210.237
 
 I saw HTTP port(80) is open. It means web application. I opened it in web browser.
 
-**Task \#2**
+## Task 2
 
 <img src="./media/image6.png" style="width:6.3in;height:1.12361in" />
 
@@ -36,7 +36,7 @@ I saw HTTP port(80) is open. It means web application. I opened it in web browse
 
 Redirected path is "data" .
 
-**Task \#3**
+## Task 3
 
 <img src="./media/image8.png" style="width:6.3in;height:1.01042in" />
 
@@ -50,13 +50,13 @@ And I tried **http://10.129.210.237/data/1**
 
 This is an IDOR vulnerability: the server did not check if the scan belonged to me, so I could see another user's data by changing the ID in the URL.
 
-**Task \#4**
+## Task 4
 
 <img src="./media/image11.png" style="width:6.3in;height:0.98542in" />
 
 I found in Task \#3. Id is 0
 
-**Task \#5**
+## Task 5
 
 <img src="./media/image12.png" style="width:6.3in;height:0.92361in" />
 
@@ -66,7 +66,7 @@ In reconnaissance step I found open ports: FTP, SSH and HTTP. I examined pcap fi
 
 I saw the FTP traffic on pcap file. FTP does not encrypt the data so I can see the traffic in FTP. The username and password are sensitive data .
 
-**Task \#6**
+## Task 6
 
 <img src="./media/image14.png" style="width:6.3in;height:1.00417in" />
 
@@ -78,33 +78,36 @@ I found SSH, FTP, and HTTP in reconnaissance step. I tried same credentials on S
 
 Connection is successful.
 
-**User Flag**
+## User Flag
 
 <img src="./media/image17.png" style="width:6.3in;height:0.93264in" />
 
 <img src="./media/image18.png" style="width:6.3in;height:2.83264in" />
 
-**Task \#8**
+## Task 8
 
 <img src="./media/image19.png" style="width:6.3in;height:1.02361in" />
 
 To escalate to root user, I used capabilities.
 
-getcap -r / 2\>/dev/null
+```bash
+getcap -r / 2>/dev/null
+```
 
 <img src="./media/image20.png" style="width:6.3in;height:0.77708in" />
 
 I found /usr/bin/python3.8. I choose that because it has the cap_setuid capability, which lets a process change its user ID. In <https://gtfobins.org/gtfobins/python/> you can find the privilege escalation code for this scenario.
 
-**python3 -c 'import os; os.setuid(0); os.execl("/bin/sh", "sh")'**
-
+```bash
+python3 -c 'import os; os.setuid(0); os.execl("/bin/sh", "sh")'**
+```
 <u>os.setuid(0): sets the user id to 0 (root).</u>
 
 <u>os.execl("/bin/sh", "sh"): opens a shell with root privileges.</u>
 
 <img src="./media/image21.png" style="width:6.3in;height:1.44722in" />
 
-**Root Flag**
+## Root Flag
 
 <img src="./media/image22.png" style="width:6.3in;height:0.94514in" />
 
